@@ -7,13 +7,6 @@ from .models import Category, Location, Post, User
 admin.site.unregister(User)
 
 
-# Можно лучше:
-# Можно рассказать студентам об админке пользователя, что
-# admin.ModelAdmin не подходит для модели User и нужно использовать
-# UserAdmin из django.contrib.auth.admin, можно импортировать его
-# как as BaseUserAdmin, тогда в ней будут возможности стандартной админки
-# пользователя + мы сможем её изменять и выводить свои поля к примеру
-# кол-во постов у пользователя.
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
     list_display = ('id', 'username', 'email', 'first_name',
@@ -28,15 +21,11 @@ class UserAdmin(BaseUserAdmin):
         ('Личная информация', {'fields': ('first_name', 'last_name')})
     )
 
-    # Можно лучше:
-    # Для того чтобы изменить описание можно использовать декоратор
     @admin.display(description='Постов у пользователя')
     def posts_count(self, obj):
         return obj.posts.count()
 
 
-# Можно лучше:
-# Можно рассказать о декораторе для регистрации админок.
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
     search_fields = ('text', )
@@ -67,13 +56,6 @@ class LocationAdmin(admin.ModelAdmin):
     empty_value_display = '-пусто-'
 
 
-# Можно лучше:
-# Так же можно рассказать, как убрать раздел групп, из админки,
-# нужно импортировать её и выполнить следующий код:
 admin.site.unregister(Group)
 
-# Можно лучше:
-# Можно написать полноценные классы ModelAdmin.
 
-# Надо исправить:
-# Все (Category, Location, Post) модели должны быть зарегистрированы.
